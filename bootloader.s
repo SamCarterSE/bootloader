@@ -21,10 +21,25 @@ echo_loop:
 	int 0x10
 	
 	cmp al, 13
-	jne echo_loop
+	je echo_enter
 
+	cmp al,	8
+	je echo_backspace
+	
+	jmp echo_loop
+
+echo_enter:
 	mov al, 10
 	int 0x10
+	jmp echo_loop
+
+echo_backspace:
+	mov al, ' '
+	int 0x10
+
+	mov al, 8
+	int 0x10
+
 	jmp echo_loop
 	
 print_loop:
@@ -39,7 +54,7 @@ print_done:
 	ret
 
 msg1:
-	.asciz "Hello this bootloader is created by Sam Carter.\r\n"
+	.asciz "Hello this bootloader is created by Thomas.\r\n"
 
 msg2:
 	.asciz "created on 31/12/2026.\r\n"
